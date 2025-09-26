@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #007BFF, #00C6FF);
+      color: white;
+    }
+    .container {
+      background: rgba(0,0,0,0.7);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 350px;
+    }
+    .container h1 {
+      margin-bottom: 20px;
+    }
+    .container input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    .container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #FFD700;
+      color: black;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .container button:hover {
+      background: #FFC107;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROqhq_0KH2FB102tWeiAu7CCUrsrWn9n1APw&s" alt="Bienvenido">
+    <h1>👋 ¡Bienvenido!</h1>
+    <p>Por favor ingresa tu nombre y qué quieres aprender:</p>
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+    <input type="text" id="tema" placeholder="GRADO">
+    <input type="text" id="tema" placeholder="REFORZAR">
+    <button onclick="entrar()">Entrar</button>
+  </div>
+
+  <script>
+    function entrar() {
+      let nombre = document.getElementById("nombre").value;
+      let tema = document.getElementById("tema").value;
+
+      if(nombre === "" || tema === ""){
+        alert("⚠️ Por favor completa todos los campos");
+        return;
+      }
+
+      // Guardamos en el navegador para usarlo en la otra página
+      localStorage.setItem("nombre", nombre);
+      localStorage.setItem("tema", tema);
+
+      // Redirige a la página principal
+      window.location.href = "file:///C:/Users/Rosa/Desktop/PROYECTO/prueba/index.html";
+    }
+  </script>
+</body>
+</html>
